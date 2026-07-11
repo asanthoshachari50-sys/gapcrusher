@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account details, target role, and subscription status",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the user"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the user"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "fresher", "developer", "hr", "everyone"],
+          "description": "Target profile of the user"
+        },
+        "isPro": {
+          "type": "boolean",
+          "description": "Whether the user has upgraded to the INR payment tier"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of user registration"
+        }
+      },
+      "required": ["name", "email", "role", "isPro", "createdAt"]
+    },
+    "Audit": {
+      "title": "Knowledge Gap Audit",
+      "description": "An individual knowledge gap assessment session",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique audit session ID"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO timestamp of the audit"
+        },
+        "topic": {
+          "type": "string",
+          "description": "The evaluated subject or topic"
+        },
+        "level": {
+          "type": "integer",
+          "description": "Claimed level of knowledge from 1 to 10"
+        },
+        "score": {
+          "type": "integer",
+          "description": "The computed competence estimate percentage"
+        },
+        "targetAudience": {
+          "type": "string",
+          "description": "Role/Audience the assessment was tailored for"
+        }
+      },
+      "required": ["id", "date", "topic", "level", "score", "targetAudience"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/users/{userId}/audits/{auditId}": {
+      "schema": "Audit",
+      "description": "Assessments log collection nested under the user"
+    }
+  }
+}

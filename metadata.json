@@ -1,0 +1,8 @@
+{
+  "name": "GapCrusher",
+  "description": "An adaptive knowledge gap detector for students and employees. It tests user knowledge with escalating questions, locates misconceptions, and delivers blunt, precise evaluations and a ruthless 12-hour fix plan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
